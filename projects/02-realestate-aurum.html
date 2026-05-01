@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Estates - Where Legacy Meets Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --parchment: #EDE5D3;
+    --dark: #1A1610;
+    --brown: #2E2418;
+    --gold: #C9A84C;
+    --gold-light: #E8C876;
+    --muted: #7A6E5C;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dark);
+  }
+
+  .logo span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .nav-links {
+    display: flex; gap: 44px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-btn:hover {
+    background: var(--gold);
+    color: var(--cream);
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,22,16,0.3) 0%,
+      rgba(26,22,16,0.1) 40%,
+      rgba(26,22,16,0.6) 100%
+    ), url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80q=85') center/cover no-repeat;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 80px 100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-end;
+    gap: 60px;
+  }
+
+  .hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 90px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .hero-text p {
+    color: rgba(245,240,232,0.7);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--cream);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .btn-outline-light {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.4);
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 400;
+  }
+
+  .btn-outline-light:hover { border-color: var(--cream); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-stat {
+    text-align: right;
+    border-right: 1px solid rgba(201,168,76,0.4);
+    padding-right: 48px;
+  }
+
+  .hero-stat:last-child { border: none; padding: 0; }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--gold-light);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 4px;
+  }
+
+  /* MARQUEE */
+  .marquee-wrapper {
+    background: var(--dark);
+    padding: 20px 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: italic;
+    flex-shrink: 0;
+  }
+
+  .marquee-sep { color: rgba(201,168,76,0.3); }
+
+  /* COLLECTION */
+  .collection {
+    padding: 140px 80px;
+    background: var(--cream);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .section-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--dark);
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .section-h2 em { font-style: italic; color: var(--gold); }
+
+  .properties-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 24px;
+  }
+
+  .property-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--parchment);
+    cursor: pointer;
+  }
+
+  .property-card:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .prop-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .property-card:first-child .prop-image {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .property-card:hover .prop-image {
+    transform: scale(1.03);
+  }
+
+  .prop-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 32px 28px;
+    background: linear-gradient(to top, rgba(26,22,16,0.9) 0%, transparent 100%);
+  }
+
+  .prop-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .prop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+
+  .prop-location {
+    font-size: 11px;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .prop-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 140px 80px;
+    background: var(--brown);
+    color: var(--cream);
+  }
+
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .services-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--cream);
+  }
+
+  .services-left p {
+    color: rgba(245,240,232,0.55);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+  }
+
+  .service-item {
+    background: var(--brown);
+    padding: 40px 36px;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    transition: background 0.3s;
+  }
+
+  .service-item:hover { background: rgba(201,168,76,0.04); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .service-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+
+  .service-item p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.8;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    padding: 140px 80px;
+    background: var(--parchment);
+    text-align: center;
+  }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--dark);
+    max-width: 800px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+
+  .testi-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 24px;
+  }
+
+  .testi-author-name {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dark);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .testi-author-role {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .testi-strip {
+    margin-top: 80px;
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .testi-strip-item {
+    text-align: center;
+  }
+
+  .testi-strip-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .testi-strip-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ABOUT */
+  .about-section {
+    padding: 140px 80px;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 180px;
+    height: 180px;
+    background: var(--gold);
+    z-index: -1;
+  }
+
+  .about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+
+  .about-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .about-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 32px;
+  }
+
+  /* CTA */
+  .cta-band {
+    background: var(--dark);
+    padding: 120px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: 'AURUM';
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 260px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 20px;
+  }
+
+  .cta-band h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-band h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cta-band p {
+    color: rgba(245,240,232,0.5);
+    font-size: 15px;
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .cta-band .btn-gold { position: relative; font-size: 12px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    padding: 80px 80px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.4);
+    line-height: 1.8;
+    max-width: 220px;
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 24px 60px; }
+    .hero-stats { justify-content: flex-start; }
+    .collection { padding: 80px 24px; }
+    .properties-grid { grid-template-columns: 1fr; }
+    .property-card:first-child { grid-row: auto; }
+    .services { padding: 80px 24px; }
+    .services-inner { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonial { padding: 80px 24px; }
+    .about-section { padding: 80px 24px; grid-template-columns: 1fr; gap: 48px; }
+    .cta-band { padding: 80px 24px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AUR<span>UM</span> ESTATES</div>
+  <ul class="nav-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Journal</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Private Consultation</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-tagline">Curated Residences. Singular Lives.</p>
+      <h1>Where <em>Legacy</em><br>Meets<br>Architecture.</h1>
+      <p>Aurum Estates brokers the world's most distinguished private residences. We do not simply sell property. We connect discerning individuals with spaces that shape who they become.</p>
+      <div class="hero-cta">
+        <button class="btn-gold">View Collection</button>
+        <button class="btn-outline-light">Book a Private Showing</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">$4.8B</div>
+        <div class="hero-stat-label">In sales volume</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">340+</div>
+        <div class="hero-stat-label">Estates placed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">18</div>
+        <div class="hero-stat-label">Years of trust</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <span class="marquee-item">Malibu</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Amalfi Coast</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Hamptons</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Swiss Alps</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Dubai Hills</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Beverly Hills</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Côte d'Azur</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Aspen</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item">Malibu</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Amalfi Coast</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Hamptons</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Swiss Alps</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Dubai Hills</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Beverly Hills</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Côte d'Azur</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+    <span class="marquee-item">Aspen</span>
+    <span class="marquee-item marquee-sep">&#9670;</span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection">
+  <div class="section-eyebrow">Current Collection</div>
+  <h2 class="section-h2">Residences that redefine <em>what home can mean.</em></h2>
+
+  <div class="properties-grid">
+    <div class="property-card">
+      <img class="prop-image" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80q=85" alt="Villa Soleil">
+      <div class="prop-overlay">
+        <span class="prop-tag">Featured</span>
+        <div class="prop-name">Villa Soleil</div>
+        <div class="prop-location">Malibu, California</div>
+        <div class="prop-price">$28.5M</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <img class="prop-image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80q=85" alt="The Meridian">
+      <div class="prop-overlay">
+        <span class="prop-tag">New</span>
+        <div class="prop-name">The Meridian</div>
+        <div class="prop-location">Hamptons, New York</div>
+        <div class="prop-price">$14.2M</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <img class="prop-image" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80q=85" alt="Chateau Blanc">
+      <div class="prop-overlay">
+        <span class="prop-tag">Exclusive</span>
+        <div class="prop-name">Chateau Blanc</div>
+        <div class="prop-location">Côte d'Azur, France</div>
+        <div class="prop-price">$36.0M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-inner">
+    <div class="services-left">
+      <div class="section-eyebrow" style="color: var(--gold)">What we offer</div>
+      <h2>A complete luxury experience.</h2>
+      <p>From initial consultation through keys-in-hand, Aurum's team handles every detail with the precision and discretion your transaction requires.</p>
+      <button class="btn-gold" style="margin-top:8px">Speak with an advisor</button>
+    </div>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <h3>Acquisition Advisory</h3>
+        <p>Curated selection, private showings, off-market access, and strategic negotiation on your behalf.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <h3>Private Sales</h3>
+        <p>Discreet, invitation-only marketing to our global network of ultra-high-net-worth buyers.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <h3>Concierge Management</h3>
+        <p>Full estate management, renovation oversight, and lifestyle coordination for international owners.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <h3>Investment Portfolio</h3>
+        <p>Market intelligence and portfolio strategy for high-value real estate as a long-term asset class.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testi-quote">
+    "Aurum did not just find us a house. They found us a home that reflects twenty years of building something meaningful. The level of discretion, patience, and genuine curatorial instinct is unlike anything we have experienced in any market, globally."
+  </div>
+  <div class="testi-line"></div>
+  <div class="testi-author-name">James and Catherine Hargrove</div>
+  <div class="testi-author-role">Acquired Villa Soleil, Malibu, 2024</div>
+
+  <div class="testi-strip">
+    <div class="testi-strip-item">
+      <div class="testi-strip-num">$4.8B+</div>
+      <div class="testi-strip-label">Total sales volume</div>
+    </div>
+    <div class="testi-strip-item">
+      <div class="testi-strip-num">98%</div>
+      <div class="testi-strip-label">Client return rate</div>
+    </div>
+    <div class="testi-strip-item">
+      <div class="testi-strip-num">22</div>
+      <div class="testi-strip-label">Global markets served</div>
+    </div>
+    <div class="testi-strip-item">
+      <div class="testi-strip-num">340+</div>
+      <div class="testi-strip-label">Estates placed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-image-wrap">
+    <img class="about-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80q=85" alt="Aurum Estates office">
+    <div class="about-accent"></div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">Our Philosophy</div>
+    <h2>Property is never just property.</h2>
+    <p>Aurum Estates was founded on a singular belief: the finest residences in the world deserve brokers who understand that what they are really selling is a life.</p>
+    <p>We work with fewer clients by design. Every engagement receives the full attention of our senior advisory team. We do not move fast. We move right.</p>
+    <p>Our network spans 22 countries. Our client relationships span generations.</p>
+    <div class="about-signature">Eleanor Voss<br><span style="font-family: 'Jost'; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-style: normal;">Founder and Principal Broker</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Begin your <em>private</em> search.</h2>
+  <p>Every engagement starts with a confidential conversation. Tell us what you are looking for. We will find what you did not know to ask for.</p>
+  <button class="btn-gold" style="font-size:12px; letter-spacing: 2px; padding: 18px 48px;">Schedule Private Consultation</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">AUR<span>UM</span> ESTATES</span>
+      <p>Brokers of the world's most distinguished private residences. Est. 2006.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collection</h4>
+      <a href="#">Active Listings</a>
+      <a href="#">Off-Market</a>
+      <a href="#">New Developments</a>
+      <a href="#">Investment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Acquisition</a>
+      <a href="#">Private Sales</a>
+      <a href="#">Management</a>
+      <a href="#">Advisory</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Aurum</a>
+      <a href="#">Journal</a>
+      <a href="#">Press</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Aurum Estates. All rights reserved.</span>
+    <span>Beverly Hills &middot; London &middot; Dubai &middot; Geneva</span>
+  </div>
+</footer>
+
+</body>
+</html>

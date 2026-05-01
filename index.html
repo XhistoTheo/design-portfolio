@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Portfolio - 5 Premium Landing Pages</title>
+<meta name="description" content="A collection of five production-grade landing pages across SaaS, Real Estate, Fitness, Fintech, and Creative Agency niches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C0D10;
+    --surface: #13141A;
+    --surface2: #1A1B23;
+    --border: rgba(255,255,255,0.07);
+    --text: #ECEDF2;
+    --muted: #5E6278;
+    --mid: #9095AE;
+    --accent: #6C63FF;
+    --accent-glow: rgba(108,99,255,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    padding: 0 60px;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(12,13,16,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 28px;
+  }
+
+  .nav-count {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .nav-count strong { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 100px 60px 80px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -160px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(108,99,255,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #A09FFF;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s 0.08s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #6C63FF, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--mid);
+    line-height: 1.75;
+    max-width: 540px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+    animation: fadeUp 0.5s 0.15s ease both;
+  }
+
+  /* ---- FILTER PILLS ---- */
+  .filters {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.22s ease both;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--mid);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ---- STATS BAR ---- */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 60px;
+    padding: 32px 60px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* ---- PROJECT GRID ---- */
+  .projects {
+    padding: 64px 60px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(580px, 1fr));
+    gap: 28px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.05s; }
+  .project-card:nth-child(2) { animation-delay: 0.1s; }
+  .project-card:nth-child(3) { animation-delay: 0.15s; }
+  .project-card:nth-child(4) { animation-delay: 0.2s; }
+  .project-card:nth-child(5) { animation-delay: 0.25s; }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border-color: rgba(108,99,255,0.25);
+  }
+
+  /* Preview window */
+  .preview-window {
+    position: relative;
+    background: #0A0A0E;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .browser-bar {
+    background: #111218;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .b-dots { display: flex; gap: 5px; }
+  .b-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .b-dot-r { background: #FF5F57; }
+  .b-dot-y { background: #FEBC2E; }
+  .b-dot-g { background: #28C840; }
+
+  .b-url {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border-radius: 5px;
+    height: 22px;
+    max-width: 280px;
+    margin: 0 auto;
+    display: flex; align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .b-url-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .b-url-text {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Iframe preview scaled down */
+  .iframe-wrap {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .iframe-wrap iframe {
+    width: 1280px;
+    height: 900px;
+    border: none;
+    transform: scale(0.47);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  /* Overlay that catches clicks */
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: transparent;
+    transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+  }
+
+  .preview-overlay:hover { background: rgba(108,99,255,0.08); }
+
+  .preview-cta {
+    background: rgba(12,13,16,0.9);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: var(--text);
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(12px);
+  }
+
+  .preview-overlay:hover .preview-cta {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Card body */
+  .card-body {
+    padding: 28px 32px 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .card-industry {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    flex: 1;
+    font-weight: 400;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+
+  .card-tag {
+    background: var(--surface2);
+    color: var(--mid);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .card-link {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ---- LIGHTBOX / MODAL ---- */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(7,8,12,0.95);
+    display: none;
+    flex-direction: column;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-bar {
+    background: #111218;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .modal-actions {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .modal-open-btn {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: opacity 0.2s;
+  }
+
+  .modal-open-btn:hover { opacity: 0.85; }
+
+  .modal-close {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    color: var(--mid);
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+
+  .modal-frame-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .modal-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ---- BOTTOM CTA ---- */
+  .bottom-cta {
+    padding: 100px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bottom-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(108,99,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .bottom-cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  .bottom-cta p {
+    color: var(--mid);
+    font-size: 16px;
+    max-width: 440px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-accent:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  footer a { color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--text); }
+
+  /* ---- UTILS ---- */
+  .hidden { display: none !important; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 860px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 60px 20px 60px; }
+    .stats-bar { gap: 28px; padding: 24px 20px; flex-wrap: wrap; }
+    .projects { padding: 40px 20px 80px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .iframe-wrap iframe { width: 800px; transform: scale(0.47); }
+    .bottom-cta { padding: 60px 20px; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">design<span>.</span>work</div>
+  <div class="nav-right">
+    <span class="nav-count"><strong>5</strong> landing pages</span>
+    <a href="mailto:hello@example.com" class="nav-cta">&#9993; Hire me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span style="width:6px;height:6px;background:#6C63FF;border-radius:50%;display:inline-block"></span>
+      Frontend Design Portfolio
+    </div>
+    <h1>Five industries.<br><em>One standard.</em></h1>
+    <p>A curated collection of production-ready landing pages built for real business niches. Each one a distinct visual language, designed to convert and impress.</p>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="saas">SaaS</button>
+      <button class="filter-btn" data-filter="realestate">Real Estate</button>
+      <button class="filter-btn" data-filter="fitness">Fitness</button>
+      <button class="filter-btn" data-filter="fintech">Fintech</button>
+      <button class="filter-btn" data-filter="agency">Agency</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-val">5</div>
+    <div class="stat-lbl">Landing pages</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">5</div>
+    <div class="stat-lbl">Unique design systems</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">100%</div>
+    <div class="stat-lbl">Hand-coded HTML/CSS</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-val">Mobile</div>
+    <div class="stat-lbl">Responsive, all screens</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects">
+  <div class="projects-grid" id="projectGrid">
+
+    <!-- 1: SaaS -->
+    <div class="project-card" data-cat="saas">
+      <div class="preview-window">
+        <div class="browser-bar">
+          <div class="b-dots">
+            <div class="b-dot b-dot-r"></div>
+            <div class="b-dot b-dot-y"></div>
+            <div class="b-dot b-dot-g"></div>
+          </div>
+          <div class="b-url">
+            <div class="b-url-dot" style="background:#7CFFC4"></div>
+            <div class="b-url-text">flowmind.app</div>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <iframe src="projects/01-saas-flowmind.html" loading="lazy" title="Flowmind SaaS"></iframe>
+          <div class="preview-overlay" onclick="openModal('projects/01-saas-flowmind.html', 'Flowmind — SaaS Startup')">
+            <div class="preview-cta">&#128065; Full preview</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-industry" style="background:rgba(124,255,196,0.1);color:#7CFFC4;">SaaS / AI Tool</span>
+          <span class="card-num">01 / 05</span>
+        </div>
+        <div class="card-title">Flowmind</div>
+        <p class="card-desc">AI-powered productivity workspace. Dark mode, acid-green accents, live dashboard mockup built in HTML/CSS. Inspired by Linear and Vercel.</p>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="card-tag">Dark theme</span>
+            <span class="card-tag">Syne + DM Sans</span>
+            <span class="card-tag">Dashboard UI</span>
+          </div>
+          <a href="projects/01-saas-flowmind.html" target="_blank" class="card-link">Open &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: Real Estate -->
+    <div class="project-card" data-cat="realestate">
+      <div class="preview-window">
+        <div class="browser-bar">
+          <div class="b-dots">
+            <div class="b-dot b-dot-r"></div>
+            <div class="b-dot b-dot-y"></div>
+            <div class="b-dot b-dot-g"></div>
+          </div>
+          <div class="b-url">
+            <div class="b-url-dot" style="background:#C9A84C"></div>
+            <div class="b-url-text">aurumestates.com</div>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <iframe src="projects/02-realestate-aurum.html" loading="lazy" title="Aurum Estates"></iframe>
+          <div class="preview-overlay" onclick="openModal('projects/02-realestate-aurum.html', 'Aurum Estates — Luxury Real Estate')">
+            <div class="preview-cta">&#128065; Full preview</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-industry" style="background:rgba(201,168,76,0.1);color:#C9A84C;">Real Estate</span>
+          <span class="card-num">02 / 05</span>
+        </div>
+        <div class="card-title">Aurum Estates</div>
+        <p class="card-desc">Luxury property brokerage. Cream and parchment palette with gold accents. Cormorant Garamond throughout. Includes marquee, property grid, and off-canvas CTA.</p>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="card-tag">Light theme</span>
+            <span class="card-tag">Cormorant Serif</span>
+            <span class="card-tag">Luxury editorial</span>
+          </div>
+          <a href="projects/02-realestate-aurum.html" target="_blank" class="card-link">Open &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: Fitness -->
+    <div class="project-card" data-cat="fitness">
+      <div class="preview-window">
+        <div class="browser-bar">
+          <div class="b-dots">
+            <div class="b-dot b-dot-r"></div>
+            <div class="b-dot b-dot-y"></div>
+            <div class="b-dot b-dot-g"></div>
+          </div>
+          <div class="b-url">
+            <div class="b-url-dot" style="background:#E63329"></div>
+            <div class="b-url-text">ironform.co</div>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <iframe src="projects/03-fitness-ironform.html" loading="lazy" title="Ironform Fitness"></iframe>
+          <div class="preview-overlay" onclick="openModal('projects/03-fitness-ironform.html', 'Ironform — Fitness Brand')">
+            <div class="preview-cta">&#128065; Full preview</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-industry" style="background:rgba(230,51,41,0.1);color:#E63329;">Fitness</span>
+          <span class="card-num">03 / 05</span>
+        </div>
+        <div class="card-title">Ironform</div>
+        <p class="card-desc">High-performance gym brand. Bebas Neue, red on black, clip-path angled buttons. Ticker tape animation, grayscale-to-color program cards, and a full red split-panel about section.</p>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="card-tag">Dark + bold</span>
+            <span class="card-tag">Bebas Neue</span>
+            <span class="card-tag">High energy</span>
+          </div>
+          <a href="projects/03-fitness-ironform.html" target="_blank" class="card-link">Open &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: Fintech -->
+    <div class="project-card" data-cat="fintech">
+      <div class="preview-window">
+        <div class="browser-bar">
+          <div class="b-dots">
+            <div class="b-dot b-dot-r"></div>
+            <div class="b-dot b-dot-y"></div>
+            <div class="b-dot b-dot-g"></div>
+          </div>
+          <div class="b-url">
+            <div class="b-url-dot" style="background:#2557FF"></div>
+            <div class="b-url-text">getvelomoney.com</div>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <iframe src="projects/04-fintech-velo.html" loading="lazy" title="Velo Fintech"></iframe>
+          <div class="preview-overlay" onclick="openModal('projects/04-fintech-velo.html', 'Velo — Fintech App')">
+            <div class="preview-cta">&#128065; Full preview</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-industry" style="background:rgba(37,87,255,0.1);color:#2557FF;">Fintech</span>
+          <span class="card-num">04 / 05</span>
+        </div>
+        <div class="card-title">Velo</div>
+        <p class="card-desc">Mobile banking and payments app. Clean light mode with electric blue. Includes a full HTML phone mockup with live transaction UI, bento feature grid, and security certification section.</p>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="card-tag">Light theme</span>
+            <span class="card-tag">Plus Jakarta Sans</span>
+            <span class="card-tag">Phone mockup</span>
+          </div>
+          <a href="projects/04-fintech-velo.html" target="_blank" class="card-link">Open &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5: Agency -->
+    <div class="project-card" data-cat="agency" style="grid-column: 1 / -1;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;">
+        <div class="preview-window" style="border-right:1px solid var(--border);border-bottom:none;">
+          <div class="browser-bar">
+            <div class="b-dots">
+              <div class="b-dot b-dot-r"></div>
+              <div class="b-dot b-dot-y"></div>
+              <div class="b-dot b-dot-g"></div>
+            </div>
+            <div class="b-url">
+              <div class="b-url-dot" style="background:#BEFF55"></div>
+              <div class="b-url-text">okrastudio.co</div>
+            </div>
+          </div>
+          <div class="iframe-wrap" style="height:360px;">
+            <iframe src="projects/05-agency-okra.html" loading="lazy" title="OKRA Agency"></iframe>
+            <div class="preview-overlay" onclick="openModal('projects/05-agency-okra.html', 'OKRA Studio — Creative Agency')">
+              <div class="preview-cta">&#128065; Full preview</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" style="justify-content:center;border-left:none;">
+          <div class="card-top">
+            <span class="card-industry" style="background:rgba(190,255,85,0.1);color:#9EE030;">Creative Agency</span>
+            <span class="card-num">05 / 05</span>
+          </div>
+          <div class="card-title">OKRA Studio</div>
+          <p class="card-desc">Boutique creative agency. The most experimental of the five. Parchment base, lime green and orange accents, Fraunces serif. Features a custom JS cursor that changes color on hover, work cards with hover reveals, and an editorial pull-quote section. Zero generic choices.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">Custom cursor</span>
+              <span class="card-tag">Fraunces serif</span>
+              <span class="card-tag">Experimental</span>
+              <span class="card-tag">Warm tones</span>
+            </div>
+            <a href="projects/05-agency-okra.html" target="_blank" class="card-link">Open &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <h2>Want a site like this<br>built for your brand?</h2>
+  <p>Available for freelance projects. Reach out and let's talk about what you're building.</p>
+  <div class="cta-row">
+    <a href="mailto:hello@example.com" class="btn-accent">&#9993; Get in touch</a>
+    <a href="https://github.com" target="_blank" class="btn-outline">&#128187; View on GitHub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Built with HTML, CSS &amp; care. No frameworks.</span>
+  <span><a href="#">Back to top &#8593;</a></span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-bar">
+    <span class="modal-title" id="modalTitle">Preview</span>
+    <div class="modal-actions">
+      <a href="#" class="modal-open-btn" id="modalOpenBtn" target="_blank">Open full page &#8599;</a>
+      <button class="modal-close" onclick="closeModal()">&#215;</button>
+    </div>
+  </div>
+  <div class="modal-frame-wrap">
+    <iframe id="modalFrame" src="" title="Project Preview"></iframe>
+  </div>
+</div>
+
+<script>
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        if (f === 'all' || card.dataset.cat === f) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Modal
+  function openModal(src, title) {
+    const modal = document.getElementById('modal');
+    document.getElementById('modalFrame').src = src;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalOpenBtn').href = src;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('modal');
+    modal.classList.remove('open');
+    document.getElementById('modalFrame').src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Fix agency card layout on mobile
+  const agencyCard = document.querySelector('[data-cat="agency"]');
+  function checkMobile() {
+    const innerGrid = agencyCard.querySelector('div[style*="grid-template-columns"]');
+    if (window.innerWidth < 700) {
+      innerGrid.style.gridTemplateColumns = '1fr';
+    } else {
+      innerGrid.style.gridTemplateColumns = '1fr 1fr';
+    }
+  }
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+</script>
+</body>
+</html>

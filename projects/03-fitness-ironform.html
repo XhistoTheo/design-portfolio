@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONFORM - No Excuses. Only Results.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,700;1,700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --gray: #111111;
+    --mid: #1C1C1C;
+    --text: #F2F2F2;
+    --muted: #666;
+    --red: #E63329;
+    --red-hot: #FF4136;
+    --border: rgba(255,255,255,0.07);
+    --yellow: #FFD600;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 60px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--text);
+  }
+
+  .logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-btn {
+    background: var(--red);
+    color: var(--text);
+    border: none;
+    padding: 10px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+
+  .nav-btn:hover { background: var(--red-hot); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, rgba(10,10,10,0.92) 50%, rgba(10,10,10,0.3) 100%),
+      url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=1600https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80q=85') right center/cover no-repeat;
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-eyebrow span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .eyebrow-line {
+    height: 1px;
+    width: 40px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 .stroke {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(230,51,41,0.6);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(242,242,242,0.55);
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-red {
+    background: var(--red);
+    color: var(--text);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+
+  .btn-red:hover { background: var(--red-hot); transform: translateY(-2px); }
+
+  .btn-text {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-text:hover { color: var(--text); }
+
+  .play-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    animation: tickerMove 18s linear infinite;
+  }
+
+  @keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--text);
+    flex-shrink: 0;
+    padding: 0 32px;
+  }
+
+  .ticker-sep {
+    color: rgba(255,255,255,0.3);
+    padding: 0 4px;
+  }
+
+  /* STATS */
+  .stats-band {
+    background: var(--gray);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .stat-box {
+    background: var(--gray);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 2px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* PROGRAMS */
+  .programs {
+    padding: 120px 60px;
+    background: var(--black);
+  }
+
+  .programs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .programs-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+  }
+
+  .programs-header p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 320px;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .prog-card {
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .prog-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(40%);
+    transition: all 0.4s;
+  }
+
+  .prog-card:hover .prog-img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+
+  .prog-info {
+    padding: 28px 28px;
+    position: relative;
+  }
+
+  .prog-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .prog-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .prog-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .prog-meta {
+    display: flex;
+    gap: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(242,242,242,0.4);
+    font-weight: 600;
+  }
+
+  /* TESTIMONIALS */
+  .testi-section {
+    padding: 120px 60px;
+    background: var(--mid);
+  }
+
+  .testi-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .testi-section > p {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 400px;
+    margin: 0 auto 64px;
+    line-height: 1.7;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .testi-card {
+    background: var(--gray);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+
+  .testi-stars {
+    color: var(--yellow);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .testi-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(242,242,242,0.8);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testi-person {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .testi-av {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), #FF8C00);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .testi-pname {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .testi-prole {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .about-image {
+    background: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=900https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80q=85') center/cover no-repeat;
+    min-height: 560px;
+    filter: grayscale(20%);
+  }
+
+  .about-text {
+    background: var(--red);
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about-text .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 16px;
+  }
+
+  .about-text .btn-white {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--text);
+    color: var(--red);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    width: fit-content;
+  }
+
+  .about-text .btn-white:hover {
+    background: var(--yellow);
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 120px 60px;
+    background: var(--black);
+  }
+
+  .pricing h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .pricing > p {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 64px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: var(--gray);
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .price-card.featured {
+    background: var(--red);
+  }
+
+  .price-featured-tag {
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+  }
+
+  .price-tier {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .price-card.featured .price-tier { color: rgba(255,255,255,0.6); }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .price-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .price-card.featured .price-period { color: rgba(255,255,255,0.6); }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .price-features li {
+    font-size: 14px;
+    color: rgba(242,242,242,0.65);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .price-card.featured .price-features li {
+    color: rgba(255,255,255,0.8);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .price-card.featured .price-features li.included { color: #fff; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--black);
+    padding: 140px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg-text {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 280px;
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 10px;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    letter-spacing: 3px;
+    line-height: 0.95;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 400px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray);
+    border-top: 3px solid var(--red);
+    padding: 72px 60px 36px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 240px; }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 24px; }
+    .stats-band { grid-template-columns: repeat(2,1fr); padding: 0; }
+    .programs { padding: 80px 24px; }
+    .programs-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .programs-header p { text-align: left; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .testi-section { padding: 80px 24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about-image { min-height: 340px; }
+    .about-text { padding: 60px 32px; }
+    .pricing { padding: 80px 24px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IRON<span>FORM</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Programs</a></li>
+    <li><a href="#">Coaches</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Results</a></li>
+  </ul>
+  <button class="nav-btn">Start Training</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Premium Performance Training</span>
+    </div>
+    <h1>NO<br>EXCUSES.<br><span class="stroke">ONLY</span><br>RESULTS.</h1>
+    <p class="hero-sub">Ironform is where serious athletes and committed beginners become the strongest version of themselves. Coached. Tracked. Relentless.</p>
+    <div class="hero-actions">
+      <button class="btn-red">Claim Free Trial</button>
+      <button class="btn-text">
+        <div class="play-icon">&#9654;</div>
+        See inside
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">STRENGTH</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">ENDURANCE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">PERFORMANCE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">DISCIPLINE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">RESULTS</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">COMMUNITY</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">STRENGTH</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">ENDURANCE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">PERFORMANCE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">DISCIPLINE</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">RESULTS</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+    <span class="ticker-item">COMMUNITY</span>
+    <span class="ticker-item ticker-sep">&#9632;</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-box">
+    <div class="stat-num">4,200+</div>
+    <div class="stat-label">Active members</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">18</div>
+    <div class="stat-label">Certified coaches</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">93%</div>
+    <div class="stat-label">Goal achievement rate</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">7 yrs</div>
+    <div class="stat-label">Building champions</div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs">
+  <div class="programs-header">
+    <h2>TRAIN WITH<br>PURPOSE</h2>
+    <p>Every program at Ironform is engineered around one thing: your outcome. Pick your path and lock in.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="prog-card">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=700https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80q=85" alt="Strength">
+      <div class="prog-info">
+        <div class="prog-tag">Strength</div>
+        <div class="prog-name">IRONCORE</div>
+        <p class="prog-desc">12-week progressive overload system. Powerlifting meets functional strength. For those who want to be genuinely, unmistakably strong.</p>
+        <div class="prog-meta">
+          <span>12 Weeks</span>
+          <span>4x Per Week</span>
+          <span>All Levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700https://images.unsplash.com/photo-1549476464-37392f717541?w=600&q=80q=85" alt="HIIT">
+      <div class="prog-info">
+        <div class="prog-tag">Conditioning</div>
+        <div class="prog-name">BLACKOUT HIIT</div>
+        <p class="prog-desc">High-intensity intervals engineered for maximum fat burn and cardiovascular power. 45-minute sessions that will test everything you have.</p>
+        <div class="prog-meta">
+          <span>8 Weeks</span>
+          <span>5x Per Week</span>
+          <span>Intermediate</span>
+        </div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=700https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80q=85" alt="Hybrid">
+      <div class="prog-info">
+        <div class="prog-tag">Elite</div>
+        <div class="prog-name">APEX HYBRID</div>
+        <p class="prog-desc">Our most demanding program. Combines strength, conditioning, and athletic performance for athletes who refuse to settle for average.</p>
+        <div class="prog-meta">
+          <span>16 Weeks</span>
+          <span>6x Per Week</span>
+          <span>Advanced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <h2>REAL PEOPLE.<br>REAL CHANGE.</h2>
+  <p>We let the results do the talking. Here is what happens when people stop making excuses.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"I joined Ironform after failing every fitness program I had tried before. The coaches here actually listen. 14 weeks in: down 22 lbs, deadlifting 220kg. I did not know I had this in me."</p>
+      <div class="testi-person">
+        <div class="testi-av">TM</div>
+        <div>
+          <div class="testi-pname">Tony Marchetti</div>
+          <div class="testi-prole">IronCore member, 14 weeks</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Blackout HIIT is the hardest thing I have ever done voluntarily. My resting heart rate dropped 12 bpm. I qualified for my first half marathon. Ironform changed how I think about what I am capable of."</p>
+      <div class="testi-person">
+        <div class="testi-av">JA</div>
+        <div>
+          <div class="testi-pname">Jennifer Adeyemi</div>
+          <div class="testi-prole">Blackout HIIT, 8 weeks</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"The APEX Hybrid program is not for the weak-minded. But if you commit, the coaches carry you through. I gained 8kg of muscle, hit a PR on every major lift, and I am 38 years old."</p>
+      <div class="testi-person">
+        <div class="testi-av">RC</div>
+        <div>
+          <div class="testi-pname">Ryan Chen</div>
+          <div class="testi-prole">Apex Hybrid, 16 weeks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-image"></div>
+  <div class="about-text">
+    <div class="eyebrow">Who we are</div>
+    <h2>WE BUILD<br>REAL<br>ATHLETES.</h2>
+    <p>Ironform was founded in 2017 by competitive powerlifter Marcus Cole and sports scientist Dr. Leila Torres. They built the gym they wished had existed when they were starting out.</p>
+    <p>Not a franchise. Not a chain. A genuine training facility run by coaches who have competed at elite levels and know what real transformation requires.</p>
+    <p>We believe anyone can achieve more than they think. Our job is to prove it.</p>
+    <button class="btn-white">Meet our coaches</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-text">IRONFORM</div>
+  <h2>START TODAY.<br>THANK YOURSELF<br>LATER.</h2>
+  <p>Seven days free. No commitment. Just come in and train. If you leave without joining, we have not done our job.</p>
+  <button class="btn-red" style="font-size:17px; padding: 20px 56px;">Claim Your Free Week</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">IRON<span>FORM</span></span>
+      <p>Building real athletes since 2017. Two locations. One standard: excellence.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Training</h4>
+      <a href="#">Programs</a>
+      <a href="#">Coaches</a>
+      <a href="#">Schedule</a>
+      <a href="#">Nutrition</a>
+    </div>
+    <div class="footer-col">
+      <h4>Membership</h4>
+      <a href="#">Pricing</a>
+      <a href="#">Free Trial</a>
+      <a href="#">Corporate</a>
+      <a href="#">App</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Locations</a>
+      <a href="#">Contact</a>
+      <a href="#">Merch</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ironform Performance. No excuses.</span>
+    <span>Chicago, IL &amp; Austin, TX</span>
+  </div>
+</footer>
+
+</body>
+</html>
